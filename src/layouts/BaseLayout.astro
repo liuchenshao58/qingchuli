@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+import { siteConfig } from "../config";
+import PwaStatus from "../components/PwaStatus";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  structuredData
+} = Astro.props;
+const pageTitle = title ? `${title}｜${siteConfig.name}` : `${siteConfig.name}｜${siteConfig.tagline}`;
+const canonical = new URL(canonicalPath, siteConfig.url).toString();
+const schema = structuredData ?? {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "zh-CN"
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/icon.svg", siteConfig.url).toString()} />
+    <meta name="twitter:card" content="summary" />
+    <title>{pageTitle}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/" aria-label="轻处理首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 5h14v5H10v9H5V5Zm10 7h4v7h-7v-4H5v-4h10v1Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>轻处理</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/#tools">全部工具</a>
+          <a href="/about/">关于</a>
+          <a class="privacy-pill" href="/privacy/">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2"/>
+              <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            本地处理
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div>© {new Date().getFullYear()} 轻处理 · 文件只在你的设备中处理</div>
+        <div class="footer-links">
+          <a href="/privacy/">隐私说明</a>
+          <a href="/about/">关于本站</a>
+          <a href="/#tools">工具列表</a>
+        </div>
+      </div>
+    </footer>
+    <PwaStatus client:load />
+  </body>
+</html>

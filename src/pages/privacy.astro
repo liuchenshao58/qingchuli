@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="隐私说明" description="轻处理的文件处理、数据存储、网络请求与离线缓存说明。">
+  <article class="container prose">
+    <p class="section-kicker">Privacy</p>
+    <h1>隐私说明</h1>
+    <p><strong>简要结论：</strong>你选择的图片和 PDF 不会上传到轻处理或第三方服务器。</p>
+
+    <h2>文件如何处理</h2>
+    <p>文件通过浏览器的 File API 读取，并在当前设备的内存中处理。输出文件由浏览器直接生成并下载。刷新或关闭页面后，轻处理无法恢复这些文件。</p>
+
+    <h2>我们不收集什么</h2>
+    <p>本站不提供账号，不保存处理历史，不设置行为分析 Cookie，也没有接入第三方流量统计或广告脚本。</p>
+
+    <h2>离线缓存</h2>
+    <p>为支持离线使用，浏览器可能缓存本站的 HTML、CSS、JavaScript、图标和文件处理程序。这些缓存不包含你选择的文件或处理结果，可在浏览器的网站数据设置中清除。</p>
+
+    <h2>网络请求</h2>
+    <p>首次打开页面时，浏览器需要下载网站代码；安装为应用或完成缓存后，工具可在离线状态下打开。文件处理过程不需要将文件内容发送到网络。</p>
+  </article>
+</BaseLayout>

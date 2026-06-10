@@ -1,0 +1,66 @@
+---
+import type { ToolDefinition } from "../data/tools";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ImageWorkbench from "./image/ImageWorkbench";
+import PdfWorkbench from "./pdf/PdfWorkbench";
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const isImage = tool.id.startsWith("image-");
+const imageMode = tool.id.replace("image-", "") as "compress" | "resize" | "convert";
+const pdfMode = tool.id.replace("pdf-", "").replace("to-images", "render") as "merge" | "split" | "render";
+const description = `${tool.description}${tool.accepts}。文件仅在浏览器本地处理，无需上传或注册。`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: `${tool.title} - 轻处理`,
+  description,
+  url: new URL(tool.href, "https://qingchuli.example").toString(),
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript and a modern browser",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "CNY"
+  },
+  inLanguage: "zh-CN"
+};
+---
+
+<BaseLayout title={tool.title} description={description} canonicalPath={tool.href} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">首页</a> / <a href="/#tools">{tool.group}</a> / {tool.title}</div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> 文件全程不上传</p>
+      <h1>{tool.title}</h1>
+      <p class="page-hero-copy">{tool.description} 打开即可使用，处理结果只保存在你的设备中。</p>
+    </div>
+  </section>
+
+  <section class="container tool-page">
+    {isImage ? (
+      <ImageWorkbench mode={imageMode} client:only="react" />
+    ) : (
+      <PdfWorkbench mode={pdfMode} client:only="react" />
+    )}
+
+    <div class="tool-info-grid">
+      <article class="info-card">
+        <strong>支持范围</strong>
+        <p>{tool.accepts}</p>
+      </article>
+      <article class="info-card">
+        <strong>隐私保护</strong>
+        <p>不上传文件、不创建账号、不保存历史，也不使用第三方统计。</p>
+      </article>
+      <article class="info-card">
+        <strong>使用提示</strong>
+        <p>大文件会消耗较多设备内存。处理期间请保持当前页面打开。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { tools } from "../data/tools";
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> 免费 · 无需注册 · 不限次数</p>
+      <h1>文件不上传，<br /><span>处理更轻松</span></h1>
+      <p class="hero-copy">图片与 PDF 常用工具，全部在你的浏览器中完成。没有上传等待，也不用担心私人文件留在服务器。</p>
+      <div class="trust-row" aria-label="产品特点">
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2"/></svg>
+          文件不离开设备
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          打开即用
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 8c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          完全免费
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="section-kicker">常用工具</p>
+        <h2>选一个，马上开始</h2>
+        <p>围绕图片和 PDF 的六个高频需求，步骤简单，手机和电脑都能使用。</p>
+      </div>
+      <div class="tool-grid">
+        {tools.map((tool) => (
+          <a class:list={["tool-card", tool.accent]} href={tool.href}>
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">{tool.short}</span>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>{tool.title}</h3>
+            <p>{tool.description}</p>
+            <div class="feature-tags">
+              {tool.features.map((feature) => <span class="feature-tag">{feature}</span>)}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="local-banner">
+        <div class="local-banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <h2>你的文件，只属于你</h2>
+          <p>轻处理使用浏览器原生能力和 WebAssembly 在本地工作。关闭页面后，文件和处理结果不会被本站保留。</p>
+        </div>
+        <div class="local-code">network.upload = false</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

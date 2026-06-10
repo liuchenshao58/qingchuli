@@ -1,0 +1,47 @@
+.pwa-toast {
+  position: fixed;
+  z-index: 80;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 15px 16px;
+  border: 1px solid #b6dcd3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(16, 42, 67, 0.18);
+}
+
+.pwa-toast strong,
+.pwa-toast span {
+  display: block;
+}
+
+.pwa-toast span {
+  margin-top: 3px;
+  color: #52677a;
+  font-size: 12px;
+}
+
+.pwa-toast button {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #0f766e;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .pwa-toast {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}
